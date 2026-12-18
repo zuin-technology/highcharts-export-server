@@ -3,18 +3,15 @@ on:
   pull_request:
     branches:
       - main
-permissions:
-  contents: read
 env:
-  REGISTRY_IMAGE: ghcr.io/reflective-technology/highcharts-export-server
+  REGISTRY_IMAGE: ghcr.io/${{ github.repository }}
 jobs:
   build-image:
     name: build image
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       packages: write
-      attestations: write
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Docker meta
