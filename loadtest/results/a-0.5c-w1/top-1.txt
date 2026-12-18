@@ -1,0 +1,2 @@
+hes-d698d8d4b-xsdtp   highcharts-export-server   499m   522Mi   
+hes-d698d8d4b-xsdtp   istio-proxy                6m     43Mi    

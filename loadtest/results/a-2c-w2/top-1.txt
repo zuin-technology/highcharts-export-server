@@ -1,0 +1,2 @@
+hes-5548ccdb5d-dm9g5   highcharts-export-server   1515m   628Mi   
+hes-5548ccdb5d-dm9g5   istio-proxy                9m      43Mi    

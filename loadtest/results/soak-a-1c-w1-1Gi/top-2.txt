@@ -1,0 +1,2 @@
+hes-cc4749774-g4v2c   highcharts-export-server   1001m   630Mi   
+hes-cc4749774-g4v2c   istio-proxy                8m      41Mi    

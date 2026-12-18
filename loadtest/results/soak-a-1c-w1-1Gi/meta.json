@@ -1,0 +1,21 @@
+{
+  "name": "soak-a-1c-w1-1Gi",
+  "arch": "arm64",
+  "cpu": "1",
+  "mem": "1Gi",
+  "instance": "c6g.xlarge",
+  "image": "public.ecr.aws/zuin/highcharts-export-server:2.2.0",
+  "workers": 1,
+  "workLimit": 40,
+  "coldStartSeconds": 4,
+  "step": "1800s",
+  "steps": [
+    {
+      "vus": 2,
+      "start": 1797588534,
+      "end": 1797590337,
+      "restarts": 0,
+      "lastTerminated": ""
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+hes-5cdc9c5dd6-c768j   highcharts-export-server   85m   474Mi   
+hes-5cdc9c5dd6-c768j   istio-proxy                4m    42Mi    

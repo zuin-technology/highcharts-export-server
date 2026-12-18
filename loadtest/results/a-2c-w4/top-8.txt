@@ -1,0 +1,2 @@
+hes-5c48c4d494-tmdfq   highcharts-export-server   239m   608Mi   
+hes-5c48c4d494-tmdfq   istio-proxy                4m     42Mi    

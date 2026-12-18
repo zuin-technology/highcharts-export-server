@@ -1,0 +1,35 @@
+{
+  "name": "a-0.5c-w1",
+  "arch": "arm64",
+  "cpu": "500m",
+  "mem": "4Gi",
+  "instance": "c6g.xlarge",
+  "image": "public.ecr.aws/zuin/highcharts-export-server:2.2.0",
+  "workers": 1,
+  "workLimit": 40,
+  "coldStartSeconds": 7,
+  "step": "90s",
+  "steps": [
+    {
+      "vus": 1,
+      "start": 1797584185,
+      "end": 1797584276,
+      "restarts": 0,
+      "lastTerminated": ""
+    },
+    {
+      "vus": 2,
+      "start": 1797584278,
+      "end": 1797584371,
+      "restarts": 0,
+      "lastTerminated": ""
+    },
+    {
+      "vus": 4,
+      "start": 1797584373,
+      "end": 1797584470,
+      "restarts": 0,
+      "lastTerminated": ""
+    }
+  ]
+}

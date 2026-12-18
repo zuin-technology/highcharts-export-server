@@ -1,0 +1,2 @@
+hes-6bd7f4b9d-5lfzd   highcharts-export-server   999m   569Mi   
+hes-6bd7f4b9d-5lfzd   istio-proxy                6m     43Mi    

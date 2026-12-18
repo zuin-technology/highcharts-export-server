@@ -1,0 +1,2 @@
+hes-6bc7dcf98-tnmxf   highcharts-export-server   1525m   470Mi   
+hes-6bc7dcf98-tnmxf   istio-proxy                9m      40Mi    

@@ -1,0 +1,2 @@
+hes-6dff7c5db-s8wpn   highcharts-export-server   1002m   621Mi   
+hes-6dff7c5db-s8wpn   istio-proxy                8m      44Mi    

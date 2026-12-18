@@ -1,0 +1,2 @@
+hes-68858dc6f4-2wdls   highcharts-export-server   1603m   379Mi   
+hes-68858dc6f4-2wdls   istio-proxy                10m     41Mi    

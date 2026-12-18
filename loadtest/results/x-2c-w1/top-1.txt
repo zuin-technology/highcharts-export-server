@@ -1,0 +1,2 @@
+hes-67c84dfc58-tt8wq   highcharts-export-server   1570m   654Mi   
+hes-67c84dfc58-tt8wq   istio-proxy                8m      40Mi    
