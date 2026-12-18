@@ -1,7 +1,7 @@
 name: Apt Package Updates
 on:
   schedule:
-    - cron: "37 3 * * mon" # every Monday at 3:37 AM
+    - cron: "37 3 * * *" # every day at 3:37 AM
   workflow_dispatch:
 permissions:
   contents: read
