@@ -1,10 +1,9 @@
 FROM dhi.io/node:24.23.0-0-sfw-dev AS base
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
     PUPPETEER_SKIP_DOWNLOAD=true
-# hadolint ignore=DL3008
 RUN apt-get update && \
     apt-get -y -o DPkg::Options::="--force-confnew" upgrade && \
-    apt-get install fonts-noto-cjk=1:20240730+repack1-1+deb13u0+dhi0 fonts-noto-color-emoji=2.051-0+deb13u1+dhi0 wget=1.25.0-2+deb13u0+dhi3 chromium -y --no-install-recommends && \
+    apt-get install fonts-noto-cjk=1:20240730+repack1-1+deb13u0+dhi0 fonts-noto-color-emoji=2.051-0+deb13u1+dhi0 wget=1.25.0-2+deb13u0+dhi3 chromium=159.0.8154.107-0 -y --no-install-recommends && \
     apt-get autoclean && \
     apt-get autoremove -y && \
     apt-get clean && \
