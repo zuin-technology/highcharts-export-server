@@ -2,7 +2,7 @@ services:
   highcharts-export-server:
     # Because Chrome does not support ARM on Linux, we need to specify the platform to linux/amd64
     platform: linux/amd64
-    image: ghcr.io/reflective-technology/highcharts-export-server:latest
+    image: ${HIGHCHARTS_IMAGE:-public.ecr.aws/zuin/highcharts-export-server:latest}
     restart: always
     hostname: highcharts-export-server
     container_name: highcharts-export-server
