@@ -4,7 +4,7 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
 # hadolint ignore=DL3008
 RUN apt-get update && \
     apt-get -y -o DPkg::Options::="--force-confnew" upgrade && \
-    apt-get install fonts-noto-cjk=1:20240730+repack1-1 wget=1.25.0-2 chromium -y --no-install-recommends && \
+    apt-get install fonts-noto-cjk=1:20240730+repack1-1 fonts-noto-color-emoji=2.051-0+deb13u1 wget=1.25.0-2 chromium -y --no-install-recommends && \
     apt-get autoclean && \
     apt-get autoremove -y && \
     apt-get clean && \
