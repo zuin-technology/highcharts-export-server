@@ -12,7 +12,7 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      regular-updates:
+      github-actions-regular-updates:
         applies-to: version-updates
         patterns:
           - "*"
@@ -24,6 +24,24 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # The only direct dependency is highcharts-export-server; without "all",
+    # Dependabot never refreshes the transitive packages in package-lock.json.
+    allow:
+      - dependency-type: "all"
+    groups:
+      npm-regular-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      npm-major-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
   - package-ecosystem: "docker"
     directory: "/"
     registries:
