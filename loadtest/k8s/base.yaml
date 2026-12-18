@@ -1,0 +1,107 @@
+# Isolated capacity for the load test: only pods that tolerate the taint land
+# on these nodes, and deleting this NodePool removes its nodes.
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: hes-loadtest
+spec:
+  limits:
+    cpu: "16"
+  disruption:
+    consolidationPolicy: WhenEmpty
+    consolidateAfter: 30m
+    # Nodes must not be replaced in the middle of a measurement.
+    budgets:
+      - nodes: "0"
+  template:
+    metadata:
+      labels:
+        hes-loadtest: "true"
+    spec:
+      nodeClassRef:
+        group: eks.amazonaws.com
+        kind: NodeClass
+        name: private-compute
+      expireAfter: 24h
+      taints:
+        - key: hes-loadtest
+          value: "true"
+          effect: NoSchedule
+      requirements:
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: ["on-demand"]
+        - key: node.kubernetes.io/instance-type
+          operator: In
+          values: ["c6g.xlarge", "c6a.xlarge"]
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hes-loadtest
+  labels:
+    # Same mesh revision as cybereyes-db, so requests pay the sidecar cost they pay in production.
+    istio.io/rev: green
+    pod-security.kubernetes.io/enforce: baseline
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hes
+  namespace: hes-loadtest
+spec:
+  selector:
+    app: hes
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+# A Deployment, not a bare Pod: Istio's CNI repair deletes pods whose
+# istio-validation ran before the CNI was ready on a fresh node, and only a
+# controller brings them back.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k6
+  namespace: hes-loadtest
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      hes-loadtest/role: client
+  template:
+    metadata:
+      labels:
+        hes-loadtest/role: client
+    spec:
+      terminationGracePeriodSeconds: 5
+      tolerations:
+        - key: hes-loadtest
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        hes-loadtest: "true"
+        kubernetes.io/arch: arm64
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  hes-loadtest/role: server
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: k6
+          image: grafana/k6:latest
+          command: ["sleep", "infinity"]
+          resources:
+            requests: { cpu: "2", memory: 2Gi }
+            limits: { cpu: "2", memory: 2Gi }
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+      volumes:
+        - name: scripts
+          configMap:
+            name: k6-scripts

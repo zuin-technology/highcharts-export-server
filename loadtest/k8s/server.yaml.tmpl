@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hes
+  namespace: hes-loadtest
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: hes
+  template:
+    metadata:
+      labels:
+        app: hes
+        hes-loadtest/role: server
+    spec:
+      tolerations:
+        - key: hes-loadtest
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        hes-loadtest: "true"
+        kubernetes.io/arch: ${ARCH}
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  hes-loadtest/role: client
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: highcharts-export-server
+          image: ${IMAGE}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - { name: EXPORT_RASTERIZATION_TIMEOUT, value: "60000" }
+            - { name: POOL_MIN_WORKERS, value: "${WORKERS}" }
+            - { name: POOL_MAX_WORKERS, value: "${WORKERS}" }
+            - { name: POOL_WORK_LIMIT, value: "${WORK_LIMIT}" }
+            - { name: POOL_QUEUE_LIMIT, value: "100" }
+            - { name: POOL_ACQUIRE_TIMEOUT, value: "60000" }
+            - { name: POOL_CREATE_TIMEOUT, value: "60000" }
+            - { name: POOL_DESTROY_TIMEOUT, value: "60000" }
+            - { name: POOL_IDLE_TIMEOUT, value: "60000" }
+            - { name: POOL_QUEUE_REJECT_DELAY, value: "500" }
+            - { name: UI_ENABLE, value: "false" }
+          resources:
+            requests: { cpu: "${CPU}", memory: "${MEM}" }
+            limits: { cpu: "${CPU}", memory: "${MEM}" }
+          # Fast readiness so cold start is measured to within a second; liveness
+          # matches production, because a slow /health under load restarts the pod.
+          readinessProbe:
+            httpGet: { path: /health, port: 8080 }
+            periodSeconds: 1
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
