@@ -1,4 +1,4 @@
-FROM dhi.io/node:24.23.0-0-sfw-dev AS base
+FROM dhi.io/node:24.24.0-1-sfw-dev AS base
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
     PUPPETEER_SKIP_DOWNLOAD=true
 RUN apt-get update && \
