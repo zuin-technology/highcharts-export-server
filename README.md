@@ -60,7 +60,7 @@ The production image is published at:
 public.ecr.aws/zuin/highcharts-export-server:latest
 ```
 
-> **Note:** Because Chrome does not support ARM on Linux, the image is pinned to `linux/amd64`. On Apple Silicon Macs, Docker Desktop will emulate x86_64 automatically.
+> **Note:** The image is published for `linux/amd64` and `linux/arm64`, so it runs natively on arm64 hosts such as AWS Graviton and Apple Silicon. It uses Debian's `chromium` package.
 
 ## License
 
