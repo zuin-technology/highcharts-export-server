@@ -1,6 +1,6 @@
 {
   "name": "highcharts-export-server-docker",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "dependencies": {
     "highcharts-export-server": "^6.0.0"
   },
