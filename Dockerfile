@@ -7,7 +7,7 @@ RUN apt-get update && \
       chromium=159.0.8154.112-1 \
       fonts-noto-cjk=1:20240730+repack1-1+deb13u0+dhi0 \
       fonts-noto-color-emoji=2.051-0+deb13u1+dhi0 \
-      wget=1.25.0-2+deb13u0+dhi3 && \
+      wget=1.25.0-2+deb13u0+dhi4 && \
     apt-get autoclean && \
     apt-get autoremove -y && \
     apt-get clean && \
