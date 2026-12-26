@@ -4,7 +4,7 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
 RUN apt-get update && \
     apt-get -y -o DPkg::Options::="--force-confnew" upgrade && \
     apt-get install -y --no-install-recommends \
-      chromium=159.0.8154.112-1 \
+      chromium=159.0.8154.112-2 \
       fonts-noto-cjk=1:20240730+repack1-1+deb13u0+dhi0 \
       fonts-noto-color-emoji=2.051-0+deb13u1+dhi0 \
       wget=1.25.0-2+deb13u0+dhi4 && \
